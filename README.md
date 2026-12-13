@@ -1,37 +1,37 @@
 # Password Security System
 
-A lightweight, client-side password strength analyzer, cryptographic generator, and common-password checker. Originally built as a first-semester CSE mini-project in C and ported to clean HTML, CSS, and vanilla JavaScript.
+A lightweight, client-side password strength analyzer, cryptographic generator, and common-password checker. Originally built as a first-semester CSE mini-project in C and ported to HTML, CSS, and vanilla JavaScript.
 
-Everything runs locally in the browser — passwords are never transmitted or stored.
+**Live Site:** [https://password-strength-analyzer.amplify.app](https://password-strength-analyzer.amplify.app)
+
+Everything runs locally in your browser — passwords are never transmitted or stored.
 
 ## Features
 
-- **Live Strength Analyzer:** Real-time 0–100 score, 4-tier rating (`Weak`, `Medium`, `Strong`, `Very Strong`), bit entropy estimate, online/offline brute-force time estimates, character-type token breakdown, and pattern detection (repeats, sequences like `abc`/`123`, keyboard runs like `qwerty`, and leetspeak variants).
+- **Live Strength Analyzer:** Real-time `0–100` score, 4-tier rating (`Weak`, `Medium`, `Strong`, `Very Strong`), bit entropy estimate, online/offline brute-force time estimates, character-type token breakdown, and pattern detection (repeats, sequences like `abc`/`123`, keyboard runs like `qwerty`).
 - **Cryptographic Generator:** Uses `window.crypto.getRandomValues()` with unbiased rejection sampling in two modes:
-  - **Random Characters** (8–64 chars, category toggles, optional exclusion of ambiguous `0 O l 1 I`).
-  - **Passphrase Mode** (3–8 random dictionary words, configurable separator, optional capitalization and digits/symbols).
-- **Common Password & Variant Checker:** Checks against 260+ common passwords and detects leetspeak, padding, year-suffix, or embedded-word variants.
-- **Reports & Export:** Save anonymized analysis summaries (without the password itself) in `localStorage`, or download `.txt` / `.json` reports.
-- **Light & Dark Themes:** Respects system preference and includes a persistent manual toggle.
+  - **Random Characters:** `8–64` characters, category toggles, and an option to exclude ambiguous characters (`0 O l 1 I`).
+  - **Passphrase Mode:** `3–8` dictionary words, customizable separator, capitalization, and optional trailing number + symbol.
+- **Common Password & Variant Checker:** Checks against `260` known weak passwords and uses multi-pass `normalizeLeet` decoding to catch leetspeak (`p@ssw0rd`, `1etmein`, `he11o`, `8atman`), year suffixes (`Admin2026!`), stretched repeats (`passssword`), and embedded dictionary words.
+- **Saved Reports & Export:** Save anonymized summaries (without the password itself) in `localStorage`, or download `.txt` / `.json` reports.
+- **Light & Dark Themes:** Respects system color scheme and includes a persistent manual toggle.
+
+## Scoring Overview
+
+| Factor | Contribution / Rule |
+| :--- | :--- |
+| Length | Up to `34` pts (`16+` chars); capped at `39` if `< 8` chars |
+| Character Variety | Uppercase (`+8`), Lowercase (`+8`), Digits (`+8`), Symbols (`+12`) |
+| Uniqueness & Cleanliness | Up to `15` pts for unique character ratio + `15` pts if pattern-free |
+| Penalties & Caps | `-5` per repeat (max `-15`), `-10` sequence, `-10` keyboard run; common match caps at `10` |
 
 ## Project Structure
 
 ```text
 password-security-system/
-├── index.html   # Main entry page
+├── index.html   # Main application page
 ├── style.css    # Light/dark theme styles and responsive layout
-├── app.js       # Analysis engine, generator, and UI state
-├── README.md    # Documentation
-├── .gitignore   # Ignores OS metadata files
-└── .nojekyll    # Tells GitHub Pages to serve static files directly
+├── app.js       # Analysis engine, generator, and UI logic
+├── README.md    # Project documentation
+└── .gitignore   # Ignores OS metadata files
 ```
-
-## Run Locally
-
-Open `index.html` directly in any modern browser, or start a quick local server:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
