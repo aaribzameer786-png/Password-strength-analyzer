@@ -1,5 +1,8 @@
 # Password Security System
 
+[![CI](https://github.com/aaribzameer786-png/Password-strength-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/aaribzameer786-png/Password-strength-analyzer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A lightweight, client-side password strength analyzer, cryptographic generator, and common-password checker. Originally built as a first-semester CSE mini-project in C and ported to HTML, CSS, and vanilla JavaScript.
 
 **Live Site:** [https://password-strength-analyzer.amplify.app](https://password-strength-analyzer.amplify.app)
@@ -29,18 +32,31 @@ Everything runs locally in your browser — passwords are never transmitted or s
 
 ```text
 password-security-system/
-├── index.html      # Main application page with CSP and theme init
-├── style.css       # Light/dark theme styles and responsive layout
-├── theme-init.js   # Synchronous pre-render theme setup (no inline script)
-├── app.js          # Analysis engine, generator, and UI logic
-├── customHttp.yml  # AWS Amplify HTTP security headers configuration
-├── README.md       # Project documentation
-└── .gitignore      # Ignores OS metadata files
+├── index.html                  # Main application page with CSP, Open Graph, and theme init
+├── style.css                   # Light/dark theme styles and responsive layout
+├── theme-init.js               # Synchronous pre-render theme setup (no inline script)
+├── app.js                      # Analysis engine, generator, and UI logic
+├── favicon.svg                 # Vector padlock favicon
+├── robots.txt                  # Search crawler rules
+├── sitemap.xml                 # Sitemap for search engines
+├── package.json                # Test and build scripts
+├── amplify.yml                 # AWS Amplify build configuration
+├── customHttp.yml              # AWS Amplify HTTP security headers configuration
+├── LICENSE                     # MIT license
+├── tests/
+│   └── analyzer.test.js        # Zero-dependency Node test suite
+└── .github/
+    └── workflows/
+        └── ci.yml              # GitHub Actions CI (tests + build verification)
 ```
 
-## Run Locally
+## Run & Test Locally
 
-Serve the directory over HTTP (e.g. `python3 -m http.server 8080`) or open `index.html` directly in any modern browser.
+```bash
+npm test
+npm run build
+python3 -m http.server 8080
+```
 
 ## Notes
 
